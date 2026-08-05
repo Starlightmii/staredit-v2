@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+out/
+.env
+.env.*
+.DS_Store
+*.log
+coverage/
+tmp/
+**/**/.studio/
+.claude/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.agents/
