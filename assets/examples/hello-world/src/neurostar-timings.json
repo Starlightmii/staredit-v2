@@ -1,0 +1,122 @@
+{
+  "fps": 120,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 6588,
+  "totalSeconds": 54.9,
+  "bgmFile": "/neurostar/bgm_midnight_parallel.mp3",
+  "sfx": {
+    "whoosh": "/neurostar/sfx_whoosh.wav",
+    "glass": "/neurostar/sfx_glass.wav",
+    "dream": "/neurostar/sfx_dream.wav",
+    "crt": "/neurostar/sfx_crt_zap.wav",
+    "impact": "/neurostar/sfx_impact.wav",
+    "ui": "/neurostar/sfx_ui.wav"
+  },
+  "segments": [
+    {
+      "id": "v2_01_obsidian_zerotwo",
+      "scene": "obsidian",
+      "styleLabel": "01 // DARK OBSIDIAN",
+      "voice": "zero_two",
+      "speaker": "ZERO TWO",
+      "text": "Most AI agents forget you when you close the terminal. Mine dream.",
+      "audioFile": "/neurostar/v2_01_obsidian_zerotwo.wav",
+      "startFrame": 16,
+      "audioDurationInFrames": 520,
+      "durationInFrames": 536,
+      "durationSec": 4.32
+    },
+    {
+      "id": "v2_02_glass_moonlight",
+      "scene": "liquid_glass",
+      "styleLabel": "02 // LIQUID GLASS",
+      "voice": "moonlight",
+      "speaker": "MOONLIGHT",
+      "text": "It starts with Starlight Memories \u2014 a git-synced markdown vault, no bloated database, strict linking rules.",
+      "audioFile": "/neurostar/v2_02_glass_moonlight.wav",
+      "startFrame": 552,
+      "audioDurationInFrames": 1004,
+      "durationInFrames": 1020,
+      "durationSec": 8.34
+    },
+    {
+      "id": "v2_03_cockpit_moonlight",
+      "scene": "neural_cockpit",
+      "styleLabel": "03 // NEURAL COCKPIT",
+      "voice": "moonlight",
+      "speaker": "MOONLIGHT",
+      "text": "Above it runs Neurostar on port 3800 \u2014 three thousand linked concepts behind fifteen live MCP tools.",
+      "audioFile": "/neurostar/v2_03_cockpit_moonlight.wav",
+      "startFrame": 1572,
+      "audioDurationInFrames": 1328,
+      "durationInFrames": 1344,
+      "durationSec": 11.06
+    },
+    {
+      "id": "v2_04_aurora_zerotwo",
+      "scene": "aurora_dream",
+      "styleLabel": "04 // AURORA SHADER",
+      "voice": "zero_two",
+      "speaker": "ZERO TWO",
+      "text": "Every six hours it dreams, darling \u2014 an autonomous loop that heals broken links while you sleep.",
+      "audioFile": "/neurostar/v2_04_aurora_zerotwo.wav",
+      "startFrame": 2916,
+      "audioDurationInFrames": 644,
+      "durationInFrames": 660,
+      "durationSec": 5.36
+    },
+    {
+      "id": "v2_05_crt_zerotwo",
+      "scene": "amber_crt",
+      "styleLabel": "05 // AMBER CRT DITHER",
+      "voice": "zero_two",
+      "speaker": "ZERO TWO",
+      "text": "Plot twist? Zero Premiere, zero After Effects. This is pure React code inside StarEdit.",
+      "audioFile": "/neurostar/v2_05_crt_zerotwo.wav",
+      "startFrame": 3576,
+      "audioDurationInFrames": 792,
+      "durationInFrames": 808,
+      "durationSec": 6.58
+    },
+    {
+      "id": "v2_06_prism_moonlight",
+      "scene": "prism_audio",
+      "styleLabel": "06 // FROSTED PRISM",
+      "voice": "moonlight",
+      "speaker": "MOONLIGHT",
+      "text": "And all these voices run one hundred percent local \u2014 bilingual, dual personas, on a single laptop GPU.",
+      "audioFile": "/neurostar/v2_06_prism_moonlight.wav",
+      "startFrame": 4384,
+      "audioDurationInFrames": 1436,
+      "durationInFrames": 1452,
+      "durationSec": 11.94
+    },
+    {
+      "id": "v2_07a_holo_zerotwo",
+      "scene": "holo_finale",
+      "styleLabel": "07 // HOLOGRAPHIC GLASS",
+      "voice": "zero_two",
+      "speaker": "ZERO TWO",
+      "text": "Local memory. Local voices. Video as code.",
+      "audioFile": "/neurostar/v2_07a_holo_zerotwo.wav",
+      "startFrame": 5836,
+      "audioDurationInFrames": 432,
+      "durationInFrames": 444,
+      "durationSec": 3.58
+    },
+    {
+      "id": "v2_07b_holo_moonlight",
+      "scene": "holo_finale_outro",
+      "styleLabel": "07 // HOLOGRAPHIC GLASS",
+      "voice": "moonlight",
+      "speaker": "MOONLIGHT",
+      "text": "All things to Starlight.",
+      "audioFile": "/neurostar/v2_07b_holo_moonlight.wav",
+      "startFrame": 6280,
+      "audioDurationInFrames": 236,
+      "durationInFrames": 276,
+      "durationSec": 1.94
+    }
+  ]
+}

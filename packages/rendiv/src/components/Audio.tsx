@@ -61,52 +61,82 @@ export function Audio({
     });
   }, [src, muted, volume]);
 
-  // Sync playback: play/pause/seek based on timeline state
+  // Track last playback state to detect start/pause/seek transitions.
+  // During a normal continuous frame advance we MUST NOT stop+restart the
+  // clip (that produced per-frame restarts => crackling, buffering gaps, and
+  // dropped dialogue). We only (re)start on an actual transition.
+  const lastPlayRef = useRef<{ playing: boolean; frame: number; sig: string }>({
+    playing: false,
+    frame: -1,
+    sig: '',
+  });
+
+  // Sync playback: play/pause/seek on transitions only
   useEffect(() => {
     if (isRendering) return;
-    if (muted || volume === 0) {
+    const st = lastPlayRef.current;
+
+    const stop = () => {
       audioEngine.stopClip(clipId);
+      lastPlayRef.current = { playing: false, frame: timeline.frame, sig: '' };
+    };
+
+    if (muted || volume === 0 || !timeline.playing) {
+      stop();
       return;
     }
 
     const startFrames = computeLoopStartFrames(sequence.accumulatedOffset, sequence.loopStack, compositionDuration);
 
-    if (timeline.playing) {
-      // Check if playhead is within any loop iteration of this clip
-      let shouldPlay = false;
-      let targetStartFrame = 0;
+    // Check if playhead is within any loop iteration of this clip
+    let shouldPlay = false;
+    let targetStartFrame = 0;
 
-      for (const startFrame of startFrames) {
-        const clipStartAtFrame = startFrame + startFrom;
-        const clipEndFrame = clipStartAtFrame + effectiveDuration;
-        if (audioFrame >= clipStartAtFrame && audioFrame < clipEndFrame) {
-          shouldPlay = true;
-          targetStartFrame = clipStartAtFrame;
-          break;
-        }
+    for (const startFrame of startFrames) {
+      const clipStartAtFrame = startFrame + startFrom;
+      const clipEndFrame = clipStartAtFrame + effectiveDuration;
+      // Gate in ABSOLUTE timeline frames (matching the engine's absolute
+      // startAtFrame). Using the local audioFrame here doubled the offset,
+      // so later clips only became audible at 2x their start frame or never.
+      if (timeline.frame >= clipStartAtFrame && timeline.frame < clipEndFrame) {
+        shouldPlay = true;
+        targetStartFrame = clipStartAtFrame;
+        break;
       }
-
-      if (shouldPlay) {
-        const clipState: AudioClipState = {
-          src,
-          volume: muted ? 0 : volume,
-          playbackRate: effectiveRate,
-          startAtFrame: targetStartFrame,
-          durationInFrames: effectiveDuration,
-          mediaOffsetFrame: startFrom,
-        };
-        audioEngine.playClip(clipId, clipState, timeline.frame, fps);
-      } else {
-        audioEngine.stopClip(clipId);
-      }
-    } else {
-      // Paused — stop playback
-      audioEngine.stopClip(clipId);
     }
 
-    return () => {
-      audioEngine.stopClip(clipId);
+    if (!shouldPlay) {
+      stop();
+      return;
+    }
+
+    const clipState: AudioClipState = {
+      src,
+      volume: muted ? 0 : volume,
+      playbackRate: effectiveRate,
+      startAtFrame: targetStartFrame,
+      durationInFrames: effectiveDuration,
+      mediaOffsetFrame: startFrom,
     };
+    const sig = `${clipId}|${targetStartFrame}|${effectiveDuration}|${effectiveRate}`;
+    const currentlyPlaying = audioEngine.isPlaying(clipId);
+
+    const isContinuous =
+      currentlyPlaying &&
+      st.sig === sig &&
+      Math.abs(timeline.frame - st.frame) === 1;
+
+    if (isContinuous) {
+      // Normal continuous advance — keep the existing source alive, just track volume.
+      audioEngine.setClipVolume(clipId, clipState.volume);
+    } else {
+      // Start, resume after pause, seek, or param change. If the buffer is
+      // still decoding, playClip queues a retry; isPlaying stays false until
+      // it actually starts, so the next frame retries instead of dropping the line.
+      audioEngine.playClip(clipId, clipState, timeline.frame, fps);
+    }
+
+    lastPlayRef.current = { playing: audioEngine.isPlaying(clipId), frame: timeline.frame, sig };
   }, [
     timeline.frame,
     timeline.playing,
@@ -125,6 +155,11 @@ export function Audio({
     compositionDuration,
     clipId,
   ]);
+
+  // Stop on unmount only (deps fixed => cleanup runs just on unmount).
+  useEffect(() => () => {
+    audioEngine.stopClip(clipId);
+  }, [clipId]);
 
   // Register media info for Studio timeline visualization
   useEffect(() => {
