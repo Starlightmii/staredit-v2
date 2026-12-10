@@ -884,7 +884,7 @@ export function rendivStudioPlugin(options: StudioPluginOptions): Plugin {
               // entries, so compute offset = from - accumulatedFrom.
               const tag = type === 'audio' ? 'Audio' : type === 'image' ? 'Img' : 'Video';
               const safeName = name.replace(/"/g, "'").slice(0, 60);
-              const isSeriesRoot = /<Series[\s>]/.test(compCode) && !/<\/Series>[\s\S]*<Fill/.test(compCode);
+              const isSeriesRoot = /<\/Series>\s*\)\s*;\s*}\s*$/.test(compCode);
 
               let snippet: string;
               if (isSeriesRoot) {

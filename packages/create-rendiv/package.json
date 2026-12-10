@@ -21,7 +21,7 @@
     "chalk": "^5.3.0"
   },
   "devDependencies": {
-    "@rendiv/tsconfig": "workspace:*",
+    "@rendiv/tsconfig": "*",
     "@types/node": "^22.0.0"
   }
 }

@@ -23,7 +23,7 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@rendiv/tsconfig": "workspace:*",
+    "@rendiv/tsconfig": "*",
     "vite": "^6.0.0",
     "vite-plugin-dts": "^4.3.0",
     "typescript": "^5.7.0"

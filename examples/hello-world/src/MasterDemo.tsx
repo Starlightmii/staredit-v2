@@ -1,5 +1,5 @@
 import React from "react";
-import { Audio, CanvasElement, Series, Video } from '@rendiv/core';
+import { Audio, CanvasElement, Sequence, Series, Video } from '@rendiv/core';
 import { HelloWorld } from "./HelloWorld";
 import { SeriesDemo } from "./SeriesDemo";
 import { TransitionsDemo } from "./TransitionsDemo";
@@ -22,14 +22,14 @@ export function MasterDemo(): React.ReactElement {
 					<ShowcaseDemo />
 				</Series.Sequence>
 			</Series>
-		
-      <Series.Sequence durationInFrames={90} offset={0} name="sample.mp4" trackIndex={2}>
-        <Video src="/sample.mp4" />
-      </Series.Sequence>
 
-      <Series.Sequence durationInFrames={90} offset={0} name="arrow_aaa.ogg" trackIndex={2}>
-        <Audio src="/audio/arrow_aaa.ogg" />
-      </Series.Sequence>
-</CanvasElement>
+			<Sequence from={0} durationInFrames={90} name="sample.mp4" trackIndex={2}>
+				<Video src="/sample.mp4" />
+			</Sequence>
+
+			<Sequence from={0} durationInFrames={90} name="arrow_aaa.ogg" trackIndex={2}>
+				<Audio src="/audio/arrow_aaa.ogg" />
+			</Sequence>
+		</CanvasElement>
 	);
 }

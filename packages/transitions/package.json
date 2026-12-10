@@ -25,11 +25,11 @@
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0",
-    "@rendiv/core": "workspace:*"
+    "@rendiv/core": "*"
   },
   "devDependencies": {
-    "@rendiv/tsconfig": "workspace:*",
-    "@rendiv/core": "workspace:*",
+    "@rendiv/tsconfig": "*",
+    "@rendiv/core": "*",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "react": "^19.0.0",
